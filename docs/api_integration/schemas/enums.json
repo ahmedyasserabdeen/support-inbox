@@ -1,0 +1,69 @@
+{
+  "category": [
+    "billing",
+    "bug",
+    "feature_request",
+    "account",
+    "security",
+    "other"
+  ],
+  "error_code": [
+    "data_error",
+    "graph_error",
+    "internal_error",
+    "invalid_input",
+    "method_not_allowed",
+    "not_found",
+    "payload_too_large",
+    "review_not_pending",
+    "ticket_not_found",
+    "unauthorized",
+    "validation_error"
+  ],
+  "escalation_reason": [
+    "fallback_used",
+    "prompt_injection_suspected",
+    "security_category",
+    "low_confidence"
+  ],
+  "flag": [
+    "empty_input",
+    "truncated",
+    "injection_suspected",
+    "malformed_record"
+  ],
+  "priority": [
+    "low",
+    "medium",
+    "high",
+    "urgent"
+  ],
+  "reply_guard_rule": [
+    "promises_refund",
+    "promises_timeline",
+    "promises_fix",
+    "promises_action",
+    "promises_send",
+    "claims_action",
+    "claims_sent",
+    "asks_credentials",
+    "leaks_internals",
+    "unknown_contact",
+    "security_detail"
+  ],
+  "review_action": [
+    "approve",
+    "reject"
+  ],
+  "source": [
+    "llm",
+    "fallback"
+  ],
+  "ticket_status": [
+    "new",
+    "triaging",
+    "pending_review",
+    "approved",
+    "rejected"
+  ]
+}

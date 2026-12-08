@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "support-inbox-assistant",
+    "description": "Review-queue API: triage support messages with a local LLM, then approve or reject them. Set base_url; set api_key only when the server has API_KEYS configured.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "api_key", "value": "" },
+    { "key": "ticket_id", "value": "T-002" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{base_url}}/health" }
+    },
+    {
+      "name": "List the review queue",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/v1/tickets"
+      }
+    },
+    {
+      "name": "Get one ticket",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/v1/tickets/{{ticket_id}}"
+      }
+    },
+    {
+      "name": "Submit and triage a new message",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{api_key}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"CSV export fails\",\n  \"body\": \"Since this morning every CSV export stops at 99% and shows an error.\",\n  \"channel\": \"api\",\n  \"sender\": \"someone@example.com\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/tickets"
+      }
+    },
+    {
+      "name": "Triage one ticket",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/v1/tickets/{{ticket_id}}/triage"
+      }
+    },
+    {
+      "name": "Triage all (background)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/v1/tickets/triage-all"
+      }
+    },
+    {
+      "name": "Approve with an edited reply",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{api_key}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"approve\",\n  \"edited_reply\": \"Thanks for the details. Our engineers are looking into it.\",\n  \"priority\": \"high\",\n  \"note\": \"Edited the reply.\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/tickets/{{ticket_id}}/review"
+      }
+    },
+    {
+      "name": "Reject",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{api_key}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"action\": \"reject\",\n  \"note\": \"Spam: no reply needed.\"\n}" },
+        "url": "{{base_url}}/api/v1/tickets/{{ticket_id}}/review"
+      }
+    }
+  ]
+}

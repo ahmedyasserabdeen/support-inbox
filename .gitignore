@@ -1,0 +1,26 @@
+# Secrets and local config
+.env
+
+# Python
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime files: logs and the review-state database. Created at runtime.
+files/
+
+# Frontend (frontend/dist is committed prebuilt, so make run serves the UI without Node)
+frontend/node_modules/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

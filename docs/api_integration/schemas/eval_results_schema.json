@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "EvalMetrics": {
+      "additionalProperties": false,
+      "description": "Headline metrics on the labeled subset (exact match).",
+      "properties": {
+        "category_accuracy": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Category Accuracy",
+          "type": "number"
+        },
+        "priority_agreement": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Priority Agreement",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category_accuracy",
+        "priority_agreement"
+      ],
+      "title": "EvalMetrics",
+      "type": "object"
+    },
+    "EvalPrediction": {
+      "additionalProperties": false,
+      "description": "One prediction in eval/results.json, exactly the brief's fields.",
+      "properties": {
+        "category": {
+          "enum": [
+            "billing",
+            "bug",
+            "feature_request",
+            "account",
+            "security",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "escalate": {
+          "title": "Escalate",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "suggested_reply": {
+          "title": "Suggested Reply",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "priority",
+        "summary",
+        "suggested_reply",
+        "confidence",
+        "escalate"
+      ],
+      "title": "EvalPrediction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "eval/results.json in the brief's exact shape.",
+  "properties": {
+    "metrics": {
+      "$ref": "#/$defs/EvalMetrics"
+    },
+    "predictions": {
+      "items": {
+        "$ref": "#/$defs/EvalPrediction"
+      },
+      "title": "Predictions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "metrics",
+    "predictions"
+  ],
+  "title": "EvalDocument",
+  "type": "object"
+}

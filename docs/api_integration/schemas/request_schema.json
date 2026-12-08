@@ -1,0 +1,119 @@
+{
+  "ReviewDecision": {
+    "additionalProperties": false,
+    "description": "A reviewer's decision. It resumes a ticket paused at the human_review node.",
+    "properties": {
+      "action": {
+        "enum": [
+          "approve",
+          "reject"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "category": {
+        "anyOf": [
+          {
+            "enum": [
+              "billing",
+              "bug",
+              "feature_request",
+              "account",
+              "security",
+              "other"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Category"
+      },
+      "edited_reply": {
+        "anyOf": [
+          {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Edited Reply"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Note"
+      },
+      "priority": {
+        "anyOf": [
+          {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Priority"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "title": "ReviewDecision",
+    "type": "object"
+  },
+  "TicketCreate": {
+    "additionalProperties": false,
+    "description": "A new support message submitted through the API.",
+    "properties": {
+      "body": {
+        "default": "",
+        "maxLength": 20000,
+        "title": "Body",
+        "type": "string"
+      },
+      "channel": {
+        "default": "api",
+        "maxLength": 32,
+        "pattern": "^[a-z0-9_-]*$",
+        "title": "Channel",
+        "type": "string"
+      },
+      "sender": {
+        "default": "",
+        "maxLength": 254,
+        "title": "Sender",
+        "type": "string"
+      },
+      "subject": {
+        "default": "",
+        "maxLength": 300,
+        "title": "Subject",
+        "type": "string"
+      }
+    },
+    "title": "TicketCreate",
+    "type": "object"
+  }
+}

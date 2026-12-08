@@ -1,0 +1,4 @@
+# LF everywhere so scripts and the Makefile run unchanged under POSIX sh on Linux.
+* text=auto eol=lf
+*.png binary
+*.ico binary

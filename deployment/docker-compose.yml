@@ -1,0 +1,45 @@
+# docker compose -f deployment/docker-compose.yml up -d --build   (or: make docker-up)
+# One service: the API with the built review UI. There is no Ollama service on purpose: the
+# container reaches the host's Ollama at host.docker.internal (on Linux the host must listen
+# on 0.0.0.0, e.g. OLLAMA_HOST=0.0.0.0, see docs/deployment.md).
+name: support-inbox-assistant
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+      args:
+        PORT: ${PORT:-8000}
+    image: support-inbox-assistant:latest
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${PORT:-8000}
+      # Inside the container localhost is the container itself, so the default points at the host.
+      LLM_BASE_URL: ${DOCKER_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+    ports:
+      # Loopback only, like make run: the demo has no auth (API_KEYS is empty).
+      - "127.0.0.1:${PORT:-8000}:${PORT:-8000}"
+    volumes:
+      # Named volume: keeps the review queue (SQLite) and log files across container restarts,
+      # with no host file-permission issues for the non-root container user.
+      - app-files:/app/files
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  app-files:

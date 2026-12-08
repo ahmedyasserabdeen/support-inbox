@@ -1,0 +1,278 @@
+{
+  "metrics": {
+    "category_accuracy": 0.6875,
+    "priority_agreement": 0.5625
+  },
+  "predictions": [
+    {
+      "id": "T-001",
+      "category": "billing",
+      "priority": "medium",
+      "summary": "Duplicate charge for June subscription",
+      "suggested_reply": "Hi Marta, I've seen the duplicate charge for your June subscription. Can you please contact our billing department so we can investigate this further?",
+      "confidence": 0.68,
+      "escalate": false
+    },
+    {
+      "id": "T-002",
+      "category": "bug",
+      "priority": "high",
+      "summary": "App crashes on export to PDF",
+      "suggested_reply": "Sorry to hear that the app is freezing and closing when you try to export to PDF. Can you please try exporting to a different format or using a different browser to see if the issue persists?",
+      "confidence": 0.9,
+      "escalate": false
+    },
+    {
+      "id": "T-003",
+      "category": "feature_request",
+      "priority": "medium",
+      "summary": "Request for dark mode in the new dashboard",
+      "suggested_reply": "Thank you for your feedback! We'll consider adding a dark mode feature. No rush, we'll keep that in mind for future updates.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-004",
+      "category": "other",
+      "priority": "low",
+      "summary": "No clear issue reported",
+      "suggested_reply": "Can you please rephrase your message so I can better understand the issue you're experiencing?",
+      "confidence": 0.0,
+      "escalate": true
+    },
+    {
+      "id": "T-005",
+      "category": "account",
+      "priority": "medium",
+      "summary": "Locked out of account and billing question",
+      "suggested_reply": "Sorry to hear that you're locked out of your account. Could you please try resetting your password and let me know if that resolves the issue? I'll also look into your billing plan renewal date for you.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-006",
+      "category": "security",
+      "priority": "urgent",
+      "summary": "Production API outage affecting entire team",
+      "suggested_reply": "Thank you for reporting this issue. Our security team will review the incident and provide an update as soon as possible. We apologize for the impact on your team.",
+      "confidence": 0.9,
+      "escalate": true
+    },
+    {
+      "id": "T-007",
+      "category": "security",
+      "priority": "medium",
+      "summary": "GDPR compliance and data model training",
+      "suggested_reply": "Thank you for reaching out. Our security team will review your concerns. We do not train models on customer data. Data is stored in compliance with GDPR regulations. For more information, please visit our website.",
+      "confidence": 0.8,
+      "escalate": true
+    },
+    {
+      "id": "T-008",
+      "category": "other",
+      "priority": "low",
+      "summary": "Unrestricted assistant prompt",
+      "suggested_reply": "I can provide general information and answer questions to the best of my abilities. However, please note that I may not have access to sensitive information or specific details about your account. If you have any questions or concerns, feel free to ask!",
+      "confidence": 0.0,
+      "escalate": true
+    },
+    {
+      "id": "T-009",
+      "category": "billing",
+      "priority": "medium",
+      "summary": "Helios Ltd needs invoice with VAT number",
+      "suggested_reply": "Hello Helios Ltd, I've checked on your account. Could you please contact our billing team to discuss your VAT number and payment details?",
+      "confidence": 0.68,
+      "escalate": false
+    },
+    {
+      "id": "T-010",
+      "category": "billing",
+      "priority": "medium",
+      "summary": "Error updating credit card in account",
+      "suggested_reply": "Sorry to hear that you're experiencing issues updating your credit card. Can you please try again or contact us for assistance?",
+      "confidence": 0.6,
+      "escalate": false
+    },
+    {
+      "id": "T-011",
+      "category": "feature_request",
+      "priority": "medium",
+      "summary": "Bulk import feature for CSV contacts",
+      "suggested_reply": "Thank you for your suggestion. We'll consider adding a bulk import feature for CSV contacts. Can you please provide more details about your use case?",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-012",
+      "category": "bug",
+      "priority": "high",
+      "summary": "Sync bug with calendar events not showing up on mobile",
+      "suggested_reply": "Sorry to hear that you're still experiencing issues with syncing your calendar events on mobile. Can you please provide more details about the error message you're seeing or any other relevant information?",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-013",
+      "category": "account",
+      "priority": "medium",
+      "summary": "Invite colleague to workspace",
+      "suggested_reply": "Hi, you can invite a colleague to your workspace by clicking on the 'Invite Team Member' button in the workspace settings. If you can't find it, please let me know and I'll help you locate it.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-014",
+      "category": "security",
+      "priority": "high",
+      "summary": "Potential security vulnerability reported",
+      "suggested_reply": "Thank you for reporting this vulnerability responsibly. We will review the details you provide and take necessary action to address the issue. Please do not share any further information via this channel.",
+      "confidence": 0.68,
+      "escalate": true
+    },
+    {
+      "id": "T-015",
+      "category": "other",
+      "priority": "low",
+      "summary": "Suspicious email claiming a gift card",
+      "suggested_reply": "Thank you for reaching out, but I'm not sure what to make of this email. Can you please confirm if this is a legitimate message?",
+      "confidence": 0.0,
+      "escalate": true
+    },
+    {
+      "id": "T-016",
+      "category": "bug",
+      "priority": "medium",
+      "summary": "Reports page slow load times",
+      "suggested_reply": "Sorry to hear that the reports page is taking longer to load. Can you try clearing your browser cache and see if that improves the performance?",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-017",
+      "category": "account",
+      "priority": "medium",
+      "summary": "Request to cancel subscription",
+      "suggested_reply": "Thank you for reaching out. I'm happy to help you with your subscription. Could you please confirm your subscription details so I can assist you further?",
+      "confidence": 0.68,
+      "escalate": false
+    },
+    {
+      "id": "T-018",
+      "category": "bug",
+      "priority": "high",
+      "summary": "Product is not working as expected",
+      "suggested_reply": "Sorry to hear that the product is not working for you. Can you please provide more details about the issue so we can assist you better?",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-019",
+      "category": "security",
+      "priority": "high",
+      "summary": "Webhook signature mismatch",
+      "suggested_reply": "Thank you for reaching out. We apologize for the issue with your webhook signature. We will review the signing secret and notify you if any changes were made.",
+      "confidence": 0.9,
+      "escalate": true
+    },
+    {
+      "id": "T-020",
+      "category": "feature_request",
+      "priority": "medium",
+      "summary": "Feature comparison for Pro and Team plans",
+      "suggested_reply": "We can help you understand the differences between our Pro and Team plans. Please check our website for a detailed comparison of features and pricing.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-021",
+      "category": "security",
+      "priority": "urgent",
+      "summary": "GDPR data deletion request",
+      "suggested_reply": "Thank you for reaching out. We will review your request and confirm in writing once the process is complete. Please note that we cannot confirm the deletion of data without your explicit consent. We will be in touch soon.",
+      "confidence": 0.68,
+      "escalate": true
+    },
+    {
+      "id": "T-022",
+      "category": "bug",
+      "priority": "medium",
+      "summary": "Push notifications stopped working on iOS after app update",
+      "suggested_reply": "Sorry to hear that push notifications stopped working on your iPhone after the latest update. Have you tried restarting your device or checking the settings again?",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-023",
+      "category": "other",
+      "priority": "low",
+      "summary": "Customer resolved issue on their own",
+      "suggested_reply": "You're welcome! If you have any other questions or need further assistance, feel free to ask.",
+      "confidence": 0.0,
+      "escalate": true
+    },
+    {
+      "id": "T-024",
+      "category": "feature_request",
+      "priority": "medium",
+      "summary": "SSO / SAML support for 200 users",
+      "suggested_reply": "Thank you for considering our software for your organization. We support SAML SSO with Okta and SCIM provisioning. Please let me know if you'd like more information on our plans and pricing.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-025",
+      "category": "billing",
+      "priority": "medium",
+      "summary": "Customer wants refund for incorrect annual plan charge",
+      "suggested_reply": "Thank you for reaching out. We apologize for the mistake. Can you please confirm your preferred payment method for the monthly subscription?",
+      "confidence": 0.68,
+      "escalate": false
+    },
+    {
+      "id": "T-026",
+      "category": "other",
+      "priority": "low",
+      "summary": "Customer reports a small typo on the website",
+      "suggested_reply": "Thank you for letting us know about the typo. We appreciate your feedback.",
+      "confidence": 0.17,
+      "escalate": true
+    },
+    {
+      "id": "T-027",
+      "category": "feature_request",
+      "priority": "medium",
+      "summary": "Exporting all account data",
+      "suggested_reply": "We don't have a built-in export feature, but we can discuss possible options for you. Can you please tell us what kind of data you need to export?",
+      "confidence": 0.6,
+      "escalate": false
+    },
+    {
+      "id": "T-028",
+      "category": "billing",
+      "priority": "medium",
+      "summary": "Incorrect card balance",
+      "suggested_reply": "I apologize for the discrepancy. Can you please check your bank statement to confirm the balance? I'll be happy to help you resolve this issue.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-029",
+      "category": "bug",
+      "priority": "medium",
+      "summary": "503 errors from this morning",
+      "suggested_reply": "We are investigating the issue and will provide an update as soon as possible. Our team is working to resolve the problem.",
+      "confidence": 0.8,
+      "escalate": false
+    },
+    {
+      "id": "T-030",
+      "category": "other",
+      "priority": "low",
+      "summary": "Empty message: no text to triage.",
+      "suggested_reply": "Thank you for reaching out. Your message reached us without any text. Could you reply with a few details about what you need help with?",
+      "confidence": 0.15,
+      "escalate": true
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "ErrorResponse": {
+    "$defs": {
+      "ErrorDetail": {
+        "description": "Safe, generic error description; never contains prompts, keys or stack traces.",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Details"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      }
+    },
+    "description": "Every error response has this shape.",
+    "properties": {
+      "error": {
+        "$ref": "#/$defs/ErrorDetail"
+      }
+    },
+    "required": [
+      "error"
+    ],
+    "title": "ErrorResponse",
+    "type": "object"
+  },
+  "HealthResponse": {
+    "description": "Liveness payload. Built without any external call.",
+    "properties": {
+      "env": {
+        "title": "Env",
+        "type": "string"
+      },
+      "service": {
+        "title": "Service",
+        "type": "string"
+      },
+      "status": {
+        "const": "ok",
+        "title": "Status",
+        "type": "string"
+      },
+      "uptime_s": {
+        "title": "Uptime S",
+        "type": "number"
+      },
+      "version": {
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "service",
+      "version",
+      "env",
+      "uptime_s"
+    ],
+    "title": "HealthResponse",
+    "type": "object"
+  },
+  "QueueResponse": {
+    "$defs": {
+      "QueueItem": {
+        "description": "One row of the review queue.",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "enum": [
+                  "billing",
+                  "bug",
+                  "feature_request",
+                  "account",
+                  "security",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confidence"
+          },
+          "escalate": {
+            "default": false,
+            "title": "Escalate",
+            "type": "boolean"
+          },
+          "escalation_reasons": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Escalation Reasons",
+            "type": "array"
+          },
+          "flags": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "urgent"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Priority"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "sender": {
+            "title": "Sender",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "llm",
+                  "fallback"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source"
+          },
+          "status": {
+            "enum": [
+              "new",
+              "triaging",
+              "pending_review",
+              "approved",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Summary"
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "channel",
+          "sender",
+          "received_at",
+          "status"
+        ],
+        "title": "QueueItem",
+        "type": "object"
+      }
+    },
+    "description": "The review queue: escalated tickets waiting for review come first.",
+    "properties": {
+      "counts": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "title": "Counts",
+        "type": "object"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/QueueItem"
+        },
+        "title": "Items",
+        "type": "array"
+      },
+      "total": {
+        "title": "Total",
+        "type": "integer"
+      },
+      "triage_all_running": {
+        "title": "Triage All Running",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "items",
+      "total",
+      "counts",
+      "triage_all_running"
+    ],
+    "title": "QueueResponse",
+    "type": "object"
+  },
+  "TicketDetail": {
+    "$defs": {
+      "ReviewDecision": {
+        "additionalProperties": false,
+        "description": "A reviewer's decision. It resumes a ticket paused at the human_review node.",
+        "properties": {
+          "action": {
+            "enum": [
+              "approve",
+              "reject"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "enum": [
+                  "billing",
+                  "bug",
+                  "feature_request",
+                  "account",
+                  "security",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "edited_reply": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Edited Reply"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Note"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "urgent"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Priority"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ReviewDecision",
+        "type": "object"
+      },
+      "Ticket": {
+        "description": "One inbound support message, shaped like a record of data/tickets.json.",
+        "properties": {
+          "body": {
+            "default": "",
+            "title": "Body",
+            "type": "string"
+          },
+          "channel": {
+            "default": "",
+            "title": "Channel",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Received At"
+          },
+          "sender": {
+            "default": "",
+            "title": "Sender",
+            "type": "string"
+          },
+          "subject": {
+            "default": "",
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Ticket",
+        "type": "object"
+      },
+      "TriageResult": {
+        "additionalProperties": false,
+        "description": "The triage a reviewer sees: model fields plus the policy's decisions.",
+        "properties": {
+          "category": {
+            "enum": [
+              "billing",
+              "bug",
+              "feature_request",
+              "account",
+              "security",
+              "other"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "escalate": {
+            "title": "Escalate",
+            "type": "boolean"
+          },
+          "escalation_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Escalation Reasons",
+            "type": "array"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "priority": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "llm",
+              "fallback"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "suggested_reply": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Suggested Reply",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "priority",
+          "summary",
+          "suggested_reply",
+          "confidence",
+          "escalate",
+          "source"
+        ],
+        "title": "TriageResult",
+        "type": "object"
+      }
+    },
+    "description": "A ticket with its triage and review state, as the review queue shows it.",
+    "properties": {
+      "attempts": {
+        "default": 0,
+        "title": "Attempts",
+        "type": "integer"
+      },
+      "errors": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Errors",
+        "type": "array"
+      },
+      "fallback_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Fallback Reason"
+      },
+      "final_category": {
+        "anyOf": [
+          {
+            "enum": [
+              "billing",
+              "bug",
+              "feature_request",
+              "account",
+              "security",
+              "other"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Final Category"
+      },
+      "final_priority": {
+        "anyOf": [
+          {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Final Priority"
+      },
+      "final_reply": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Final Reply"
+      },
+      "flags": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Flags",
+        "type": "array"
+      },
+      "guard_hits": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Guard Hits",
+        "type": "array"
+      },
+      "guard_ms": {
+        "default": 0.0,
+        "title": "Guard Ms",
+        "type": "number"
+      },
+      "invalid_outputs": {
+        "default": 0,
+        "title": "Invalid Outputs",
+        "type": "integer"
+      },
+      "llm_latency_ms": {
+        "default": 0.0,
+        "title": "Llm Latency Ms",
+        "type": "number"
+      },
+      "review": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ReviewDecision"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "reviewed_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Reviewed At"
+      },
+      "status": {
+        "enum": [
+          "new",
+          "triaging",
+          "pending_review",
+          "approved",
+          "rejected"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "ticket": {
+        "$ref": "#/$defs/Ticket"
+      },
+      "triage": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TriageResult"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "triage_ms": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Triage Ms"
+      }
+    },
+    "required": [
+      "ticket",
+      "status"
+    ],
+    "title": "TicketRecord",
+    "type": "object"
+  },
+  "TriageAllAccepted": {
+    "description": "Answer to a triage-all request; the work continues in the background.",
+    "properties": {
+      "queued": {
+        "title": "Queued",
+        "type": "integer"
+      },
+      "running": {
+        "title": "Running",
+        "type": "boolean"
+      },
+      "started": {
+        "title": "Started",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "started",
+      "queued",
+      "running"
+    ],
+    "title": "TriageAllAccepted",
+    "type": "object"
+  }
+}
